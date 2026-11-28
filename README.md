@@ -34,6 +34,30 @@ If the machine has an NVIDIA GPU, you can install the CUDA build of torch instea
 is not part of the pytest run. Lemmatization tests skip when NLTK's WordNet data
 can't be downloaded.
 
+### PSA event-split experiment (zero-shot LLM)
+
+`notebooks/colab_llm_zeroshot.ipynb` scores a zero-shot LLM (default
+`Qwen/Qwen2.5-7B-Instruct`) on Wu & Hooi's event-separated Twitter15/16 splits, the
+protocol of PSA (ECML-PKDD 2022) and FADE (CIKM 2024). It downloads the split files
+from github.com/jiayingwu19/PSA itself and trains nothing; the dev split is used only
+for a label-free prior correction. It also asks whether the model recognises each
+story (a contamination probe) and reports accuracy separately for both groups.
+
+It needs an NVIDIA GPU with about 16 GB of VRAM for the 7B model in bf16 (more for
+14B) and downloads about 15 GB of weights. To run it locally instead of on Colab,
+install the CUDA build of torch, then:
+
+```
+pip install -r requirements.txt jupyter
+jupyter nbconvert --to notebook --execute --inplace notebooks/colab_llm_zeroshot.ipynb
+```
+
+or open it in Jupyter and run the cells in order. The `#@title` / `#@param` lines are
+Colab form markers and are ignored elsewhere; change the model by editing `MODEL` in
+cell 1 (`meta-llama/Llama-3.1-8B-Instruct` is gated and needs `huggingface-cli login`).
+The last cell prints the results; per-tweet probabilities are written to
+`notebooks/llm_zeroshot_<model>.csv` and the split files to `notebooks/psa_data/`.
+
 ## Summary of results
 
 Pooled 5-fold accuracy. *Grouped* folds keep near-duplicate tweets in one fold;
