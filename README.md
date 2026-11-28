@@ -14,6 +14,26 @@ Four model families are compared on identical folds, with paired significance te
 Every fold uses 60% of the data for training, 20% for validation (model selection
 only, never trained on) and 20% for testing (predicted once).
 
+## Running the tests
+
+The unit tests in `tests/` use small synthetic data and stub models, so they run on
+CPU, need no GPU, and need no large downloads. The only data they read is already
+in the repository (`data/processed/` and `data/splits/`). Python 3.12:
+
+```
+git clone -b story-eval https://github.com/Miyonk/smrd-reproduction.git
+cd smrd-reproduction
+pip install torch==2.11.0 --index-url https://download.pytorch.org/whl/cpu
+pip install -r requirements.txt
+python -m pytest tests -q
+```
+
+If the machine has an NVIDIA GPU, you can install the CUDA build of torch instead
+(`--index-url https://download.pytorch.org/whl/cu128`); the tests don't need it.
+`tests/verify_phase1.py` is an old standalone validator for the legacy pipeline and
+is not part of the pytest run. Lemmatization tests skip when NLTK's WordNet data
+can't be downloaded.
+
 ## Summary of results
 
 Pooled 5-fold accuracy. *Grouped* folds keep near-duplicate tweets in one fold;
