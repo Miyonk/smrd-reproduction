@@ -1,0 +1,159 @@
+﻿python 3.12.10 | torch 2.11.0+cu128 | GPU: True
+NVIDIA RTX PRO 4000 Blackwell 24 GB
+model: Qwen/Qwen2.5-7B-Instruct | shots per class: 2 | seeds: [0, 1, 2]
+dataset    split
+Twitter15  dev       149
+           test      337
+           train    1004
+Twitter16  dev        83
+           test      187
+           train     548
+dtype: int64
+label      false  non-rumor  true  unverified
+dataset                                      
+Twitter15    120        122   122         122
+Twitter16     66         68    68          68
+.\.venv\Scripts\python.exe : W1130 13:47:21.601000 17536 
+.venv\Lib\site-packages\torch\distributed\elastic\multiprocessing\redirects.py:29] NOTE: Redirects are currently not 
+supported in Windows or MacOs.
+At line:1 char:402
++ ... ARNING='1'; .\.venv\Scripts\python.exe llm_zeroshot.py --shots 2 --se ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (W1130 13:47:21....ndows or MacOs.:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+
+Loading weights:   0%|          | 0/339 [00:00<?, ?it/s]
+Loading weights:   1%|          | 4/339 [00:00<00:13, 25.37it/s]
+Loading weights:   4%|▍         | 15/339 [00:00<00:09, 35.52it/s]
+Loading weights:   6%|▌         | 19/339 [00:00<00:09, 35.14it/s]
+Loading weights:   9%|▊         | 29/339 [00:00<00:07, 42.96it/s]
+Loading weights:  10%|█         | 34/339 [00:01<00:11, 27.27it/s]
+Loading weights:  14%|█▍        | 48/339 [00:01<00:06, 44.15it/s]
+Loading weights:  16%|█▌        | 54/339 [00:01<00:06, 42.64it/s]
+Loading weights:  20%|██        | 68/339 [00:01<00:05, 45.79it/s]
+Loading weights:  23%|██▎       | 79/339 [00:01<00:06, 42.31it/s]
+Loading weights:  28%|██▊       | 94/339 [00:02<00:04, 55.93it/s]
+Loading weights:  30%|██▉       | 101/339 [00:02<00:05, 45.49it/s]
+Loading weights:  32%|███▏      | 107/339 [00:02<00:06, 36.07it/s]
+Loading weights:  33%|███▎      | 112/339 [00:02<00:06, 33.20it/s]
+Loading weights:  34%|███▍      | 116/339 [00:03<00:07, 31.66it/s]
+Loading weights:  35%|███▌      | 120/339 [00:03<00:07, 29.09it/s]
+Loading weights:  37%|███▋      | 124/339 [00:03<00:07, 28.32it/s]
+Loading weights:  37%|███▋      | 127/339 [00:03<00:09, 21.86it/s]
+Loading weights:  42%|████▏     | 144/339 [00:03<00:04, 43.62it/s]
+Loading weights:  44%|████▍     | 150/339 [00:03<00:04, 39.28it/s]
+Loading weights:  46%|████▋     | 157/339 [00:04<00:05, 32.79it/s]
+Loading weights:  48%|████▊     | 162/339 [00:04<00:06, 26.43it/s]
+Loading weights:  50%|█████     | 170/339 [00:04<00:05, 33.51it/s]
+Loading weights:  52%|█████▏    | 175/339 [00:04<00:05, 32.64it/s]
+Loading weights:  53%|█████▎    | 181/339 [00:04<00:04, 36.04it/s]
+Loading weights:  55%|█████▍    | 186/339 [00:05<00:05, 30.36it/s]
+Loading weights:  57%|█████▋    | 193/339 [00:05<00:06, 23.54it/s]
+Loading weights:  61%|██████    | 206/339 [00:06<00:05, 25.25it/s]
+Loading weights:  63%|██████▎   | 212/339 [00:06<00:05, 24.09it/s]
+Loading weights:  64%|██████▎   | 216/339 [00:06<00:04, 24.97it/s]
+Loading weights:  65%|██████▌   | 222/339 [00:06<00:04, 23.84it/s]
+Loading weights:  66%|██████▋   | 225/339 [00:07<00:05, 21.87it/s]
+Loading weights:  68%|██████▊   | 231/339 [00:07<00:03, 27.28it/s]
+Loading weights:  69%|██████▉   | 235/339 [00:07<00:04, 22.39it/s]
+Loading weights:  71%|███████▏  | 242/339 [00:07<00:03, 26.40it/s]
+Loading weights:  73%|███████▎  | 246/339 [00:07<00:04, 20.78it/s]
+Loading weights:  75%|███████▍  | 253/339 [00:08<00:04, 17.74it/s]
+Loading weights:  78%|███████▊  | 263/339 [00:08<00:03, 24.42it/s]
+Loading weights:  78%|███████▊  | 266/339 [00:08<00:03, 19.60it/s]
+Loading weights:  83%|████████▎ | 281/339 [00:09<00:01, 32.54it/s]
+Loading weights:  84%|████████▍ | 286/339 [00:09<00:01, 26.65it/s]
+Loading weights:  87%|████████▋ | 294/339 [00:09<00:01, 31.73it/s]
+Loading weights:  88%|████████▊ | 298/339 [00:09<00:01, 23.44it/s]
+Loading weights: 100%|██████████| 339/339 [00:09<00:00, 33.99it/s]
+probability mass on the allowed answers (first batch, should be near 1): [1. 1. 1. 1. 1. 1. 1. 1. 1. 1. 1. 1. 1. 1. 1. 1.]
+seed 0 Twitter15 examples: [('non-rumor', '684118654418419712'), ('non-rumor', '759653274605740032'), ('false', '559863517151784960'), ('false', '526459255147491328'), ('unverified', '763430916236640256'), ('true', '407197672702214144'), ('true', '538374385665449985'), ('unverified', '760120409429643266')]
+seed 0 Twitter16 examples: [('non-rumor', '682895395077373952'), ('non-rumor', '693858804279201794'), ('false', '626897206717624320'), ('false', '618449248179191808'), ('unverified', '712223438698627073'), ('true', '553531413459660800'), ('true', '544350712365207552'), ('unverified', '652982112870662144')]
+probability mass on the allowed answers (first batch, should be near 1): [1. 1. 1. 1. 1. 1. 1. 1. 1. 1. 1. 1. 1. 1. 1. 1.]
+seed 0 scored (175s so far)
+seed 1 Twitter15 examples: [('non-rumor', '693802524579618816'), ('true', '509463933564891137'), ('non-rumor', '683731779342188545'), ('false', '560873850846846978'), ('false', '538975342011363328'), ('true', '427652211414274048'), ('unverified', '711994705333112832'), ('unverified', '522443333831262208')]
+seed 1 Twitter16 examples: [('non-rumor', '644329878876237824'), ('true', '552811386259386370'), ('non-rumor', '693265096278163456'), ('false', '669613420665159680'), ('false', '651825062174195712'), ('true', '544391176137089024'), ('unverified', '743058135300988932'), ('unverified', '707405809181917184')]
+probability mass on the allowed answers (first batch, should be near 1): [1. 1. 1. 1. 1. 1. 1. 1. 1. 1. 1. 1. 1. 1. 1. 1.]
+seed 1 scored (400s so far)
+seed 2 Twitter15 examples: [('non-rumor', '766638613320859648'), ('non-rumor', '692709993573789701'), ('true', '407174474207731712'), ('false', '501474962935648256'), ('unverified', '500394061887709184'), ('unverified', '651786568592658433'), ('false', '273278761909239808'), ('true', '527138218505175040')]
+seed 2 Twitter16 examples: [('non-rumor', '690580180805509121'), ('non-rumor', '692701223326056449'), ('true', '544278335455776769'), ('false', '676718762830221312'), ('unverified', '760928376668454912'), ('unverified', '777710439870455808'), ('false', '645362146415525888'), ('true', '553512735192141826')]
+probability mass on the allowed answers (first batch, should be near 1): [1. 1. 1. 1. 1. 1. 1. 1. 1. 1. 1. 1. 1. 1. 1. 1.]
+seed 2 scored (620s so far)
+done in 620s -> llm_fewshot_Qwen2.5-7B-Instruct_2shot.csv
+
+model: Qwen/Qwen2.5-7B-Instruct | 2 examples per class (8 total)
+
+=== Twitter15 event-separated test (lexical 0.481 | PSA 0.618 | FADE 0.718)
+--- seed 0: mean prediction on dev (A-D): [0.452 0.232 0.006 0.31 ]
+seed 0: raw                  acc 0.356 [0.307,0.409]  macroF1 0.296  n=337
+seed 0: prior-corrected      acc 0.365 [0.315,0.418]  macroF1 0.313  n=337
+pred (prior-corrected)  false  non-rumor  true  unverified
+true                                                      
+false                       9         14     7          52
+non-rumor                   0         74     4           7
+true                        3         56    16          10
+unverified                  2         46    13          24
+says it recognises story     acc 0.250 [0.191,0.321]  macroF1 0.240  n=168
+says it does not             acc 0.479 [0.405,0.554]  macroF1 0.381  n=169
+--- seed 1: mean prediction on dev (A-D): [0.566 0.167 0.021 0.246]
+seed 1: raw                  acc 0.338 [0.290,0.390]  macroF1 0.274  n=337
+seed 1: prior-corrected      acc 0.356 [0.307,0.409]  macroF1 0.306  n=337
+pred (prior-corrected)  false  non-rumor  true  unverified
+true                                                      
+false                      13         28     4          37
+non-rumor                   1         75     4           5
+true                        1         54    13          17
+unverified                  4         48    14          19
+says it recognises story     acc 0.226 [0.169,0.295]  macroF1 0.216  n=168
+says it does not             acc 0.485 [0.411,0.560]  macroF1 0.389  n=169
+--- seed 2: mean prediction on dev (A-D): [0.482 0.225 0.011 0.282]
+seed 2: raw                  acc 0.353 [0.304,0.406]  macroF1 0.295  n=337
+seed 2: prior-corrected      acc 0.365 [0.315,0.418]  macroF1 0.318  n=337
+pred (prior-corrected)  false  non-rumor  true  unverified
+true                                                      
+false                      18         22     7          35
+non-rumor                   1         70     5           9
+true                        6         61     6          12
+unverified                  4         41    11          29
+says it recognises story     acc 0.244 [0.185,0.314]  macroF1 0.238  n=168
+says it does not             acc 0.485 [0.411,0.560]  macroF1 0.385  n=169
+>>> prior-corrected over 3 seeds: acc mean 0.362 (min 0.356, max 0.365) | macroF1 mean 0.312 (min 0.306, max 0.318)
+share recognised: 0.499
+
+=== Twitter16 event-separated test (lexical 0.348 | PSA 0.649 | FADE 0.777)
+--- seed 0: mean prediction on dev (A-D): [0.371 0.088 0.242 0.299]
+seed 0: raw                  acc 0.433 [0.364,0.505]  macroF1 0.411  n=187
+seed 0: prior-corrected      acc 0.444 [0.374,0.515]  macroF1 0.422  n=187
+pred (prior-corrected)  false  non-rumor  true  unverified
+true                                                      
+false                       6         18     0          21
+non-rumor                   0         31    13           3
+true                        1         15    26           6
+unverified                  2         25     0          20
+says it recognises story     acc 0.509 [0.419,0.598]  macroF1 0.403  n=116
+says it does not             acc 0.338 [0.239,0.454]  macroF1 0.341  n=71
+--- seed 1: mean prediction on dev (A-D): [0.452 0.069 0.103 0.376]
+seed 1: raw                  acc 0.364 [0.298,0.435]  macroF1 0.301  n=187
+seed 1: prior-corrected      acc 0.390 [0.323,0.462]  macroF1 0.351  n=187
+pred (prior-corrected)  false  non-rumor  true  unverified
+true                                                      
+false                       5         16     0          24
+non-rumor                   0         35     8           4
+true                        1         24    11          12
+unverified                  1         24     0          22
+says it recognises story     acc 0.422 [0.336,0.513]  macroF1 0.325  n=116
+says it does not             acc 0.338 [0.239,0.454]  macroF1 0.265  n=71
+--- seed 2: mean prediction on dev (A-D): [0.542 0.011 0.206 0.241]
+seed 2: raw                  acc 0.332 [0.268,0.402]  macroF1 0.272  n=187
+seed 2: prior-corrected      acc 0.364 [0.298,0.435]  macroF1 0.312  n=187
+pred (prior-corrected)  false  non-rumor  true  unverified
+true                                                      
+false                       5         18     0          22
+non-rumor                   0         39     3           5
+true                        0         25     7          16
+unverified                  0         30     0          17
+says it recognises story     acc 0.397 [0.312,0.488]  macroF1 0.288  n=116
+says it does not             acc 0.310 [0.214,0.425]  macroF1 0.239  n=71
+>>> prior-corrected over 3 seeds: acc mean 0.399 (min 0.364, max 0.444) | macroF1 mean 0.362 (min 0.312, max 0.422)
+share recognised: 0.62
