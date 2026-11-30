@@ -408,12 +408,58 @@ between 0 and 0.4, and in Twitter15 fold 4 the lexical branch receives all of it
 they are not estimated precisely from one validation fold of 160–300 tweets on the
 Twitter datasets.
 
+### 4.9 Event-separated splits of Wu and Hooi (PSA protocol)
+
+Released split files from github.com/jiayingwu19/PSA (`<ds>_eventsep.train|dev|test`),
+one split, event-disjoint. Test: Twitter15 337 threads / 36 events, Twitter16 187 / 23;
+dev 149 / 83; train 1,004 / 548. Majority class on test 25.2 / 25.7.
+
+Lexical arm (local CPU pilot, 2026-11-25): accuracy 48.1 (Twitter15) / 34.8 (Twitter16).
+
+Qwen2.5-Instruct, source post only, next-token probabilities of letters A–D (mass on the
+four letters ≈ 1). Dev used only for a label-free prior correction (divide by the mean
+dev prediction, renormalise). Few-shot: 2 training examples per class, 3 draws (seeds
+0–2), figures are means over draws. Runs 2026-11-30 on an RTX PRO 4000 (24 GB); outputs
+and logs in `psaresults/`.
+
+| Model | T15 acc raw / corrected | T15 macro-F1 | T16 acc raw / corrected | T16 macro-F1 |
+|---|---|---|---|---|
+| 7B zero-shot | 33.8 / 34.1 | 24.9 | 32.1 / 31.0 | 22.3 |
+| 14B zero-shot | 38.6 / 42.7 | 38.2 | 32.1 / 35.3 | 26.5 |
+| 7B 2-shot | 34.9 / 36.2 | 31.2 | 37.6 / 39.9 | 36.2 |
+| 14B 2-shot | 41.7 / 43.3 | 41.1 | 40.3 / 39.9 | 38.2 |
+
+Wilson 95% intervals are about ±5 points (Twitter15) and ±7 (Twitter16); they ignore
+clustering by event, so they are too narrow. 14B 2-shot by seed: T15 46.6 / 41.8 / 41.5,
+T16 41.7 / 38.5 / 39.6. Averaging the three draws' probabilities instead gives 43.0 / 38.5.
+
+Story-recognition probe (model asked whether it recognises the story; P(Yes) > 0.5),
+corrected accuracy on recognised / other test posts:
+
+| Model | T15 recognised (n) / other | T16 recognised (n) / other |
+|---|---|---|
+| 7B zero-shot | 31.0 (168) / 37.3 | 33.6 (116) / 26.8 |
+| 14B zero-shot | 40.0 (100) / 43.9 | 30.0 (50) / 37.2 |
+| 7B 2-shot | 24.0 (168) / 48.3 | 44.3 (116) / 32.9 |
+| 14B 2-shot | 36.3 (100) / 46.3 | 48.7 (50) / 36.7 |
+
+Recognised posts are classified worse on Twitter15 in all four settings and better on
+Twitter16 in three of four (+7 to +12 points, small subsets). Zero-shot models almost
+never answer "true" (14B on Twitter16 never does); the main error is true → non-rumor.
+
+Published, same splits (arXiv HTML versions checked 2026-11-30): BiGCN in [Wu & Hooi]
+42.8 / 44.3 acc; MeanText + PSA-Sum 61.8 / 64.9 acc, 58.8 / 64.3 macro-F1 (20 random
+event splits); FADE 71.8 / 77.7 acc (10 runs); GACL 54.0 / 71.3 in the FADE paper.
+
 ---
 
 ## 5. Limitations
 
 - One training run per fold; seed variance of the neural arms is not measured.
 - Story-held-out results exist for the lexical arm only.
+- Event-separated results exist for the lexical arm and the Qwen2.5 models only, on the
+  single released split; the text and propagation arms and the full pipeline were not run
+  there. The lexical event-split pilot script was not committed.
 - Twitter15/16 stories come from text clustering, not from event ids, and the result
   depends on the threshold (section 4.5).
 - The GWO search was run on Twitter16 only.
